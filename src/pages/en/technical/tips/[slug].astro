@@ -1,0 +1,20 @@
+---
+// src/pages/en/technical/tips/[slug].astro
+import TipDetailView from '../../../../views/technical/TipDetailView.astro';
+import { technicalTipsData } from '../../../../data/technicalTipsData';
+
+export function getStaticPaths() {
+  return technicalTipsData.map((tip, idx) => ({
+    params: { slug: tip.slug },
+    props: {
+      tip,
+      prev: idx > 0 ? technicalTipsData[idx - 1] : null,
+      next: idx < technicalTipsData.length - 1 ? technicalTipsData[idx + 1] : null,
+    },
+  }));
+}
+
+const { tip, prev, next } = Astro.props;
+---
+
+<TipDetailView lang="en" tip={tip} prev={prev} next={next} />

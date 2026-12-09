@@ -3,24 +3,38 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import { getLangFromUrl, getLocalizedPath, type Lang } from '../utils/i18n';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  lang?: Lang;
+  currentPath?: string;
 }
 
+const inferredLang = getLangFromUrl(Astro.url);
+
 const {
-  title = 'Alfa Romeo 156 – Cuore Sportivo & Technical Archive (alfa156.it)',
-  description = 'Archivio tecnico completo e portale storico per appassionati di Alfa Romeo 156 (1997-2007). Guide fotografiche passo-passo, diagnosi, V6 Busso, Twin Spark, download PDF e storia.',
+  lang = inferredLang,
+  title = lang === 'en'
+    ? 'Alfa Romeo 156 – Cuore Sportivo & Technical Archive (alfa156.it)'
+    : 'Alfa Romeo 156 – Cuore Sportivo & Archivio Tecnico (alfa156.it)',
+  description = lang === 'en'
+    ? 'Complete technical archive and heritage portal for Alfa Romeo 156 enthusiasts (1997-2007). Step-by-step photo guides, diagnostics, V6 Busso, Twin Spark, PDF downloads and history.'
+    : 'Archivio tecnico completo e portale storico per appassionati di Alfa Romeo 156 (1997-2007). Guide fotografiche passo-passo, diagnosi, V6 Busso, Twin Spark, download PDF e storia.',
   image = '/images/techtips/v6sparks/p1.jpg',
+  currentPath = Astro.url.pathname,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://alfa156.it');
+const siteBase = Astro.site || 'https://alfa156.it';
+const canonicalURL = new URL(Astro.url.pathname, siteBase);
+const itURL = new URL(getLocalizedPath(Astro.url.pathname, 'it'), siteBase);
+const enURL = new URL(getLocalizedPath(Astro.url.pathname, 'en'), siteBase);
 ---
 
 <!doctype html>
-<html lang="it" class="dark scroll-smooth">
+<html lang={lang} class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,10 +45,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://alfa156.
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="it" href={itURL} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" hreflang="x-default" href={itURL} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'it_IT'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, canonicalURL)} />
@@ -46,10 +64,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://alfa156.
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={new URL(image, canonicalURL)} />
 
-    <!-- Theme & Language Initialization Script (Prevents flash of theme or wrong language) -->
+    <!-- Theme Initialization Script (Prevents flash of wrong theme) -->
     <script is:inline>
       (function () {
-        // Theme init
         const storedTheme = localStorage.getItem('theme');
         if (storedTheme === 'light') {
           document.documentElement.classList.remove('dark');
@@ -60,11 +77,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://alfa156.
         } else {
           document.documentElement.classList.add('dark');
         }
-
-        // Language init
-        const storedLang = localStorage.getItem('lang') || 'it';
-        document.documentElement.setAttribute('data-lang', storedLang);
-        document.documentElement.setAttribute('lang', storedLang);
       })();
     </script>
 
@@ -77,7 +89,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://alfa156.
   </head>
   <body class="min-h-screen flex flex-col bg-alfa-metal-50 dark:bg-alfa-metal-950 text-alfa-metal-900 dark:text-alfa-metal-100 selection:bg-alfa-red-600 selection:text-white">
     <!-- Header Navigation -->
-    <Header />
+    <Header lang={lang} currentPath={currentPath} />
 
     <!-- Main Content Container -->
     <main class="flex-1 w-full">
@@ -85,6 +97,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://alfa156.
     </main>
 
     <!-- Footer -->
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

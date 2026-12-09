@@ -1,11 +1,13 @@
 ---
 // src/layouts/Layout.astro
 import BaseLayout from './BaseLayout.astro';
+import type { Lang } from '../utils/i18n';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  lang?: Lang;
   currentPath?: string;
 }
 

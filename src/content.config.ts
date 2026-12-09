@@ -4,22 +4,15 @@ import { glob } from 'astro/loaders';
 const techtips = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/techtips' }),
   schema: z.object({
+    lang: z.enum(['it', 'en']).default('it'),
     title: z.string(),
-    title_en: z.string().optional(),
     description: z.string(),
-    description_en: z.string().optional(),
     category: z.string(),
-    category_en: z.string().optional(),
-    difficulty: z.enum(['Facile', 'Medio', 'Avanzato']),
-    difficulty_en: z.string().optional(),
+    difficulty: z.enum(['Facile', 'Medio', 'Avanzato', 'Easy', 'Medium', 'Advanced']),
     timeRequired: z.string(),
-    timeRequired_en: z.string().optional(),
     toolsNeeded: z.array(z.string()).default([]),
-    toolsNeeded_en: z.array(z.string()).default([]),
     partsNeeded: z.array(z.string()).default([]),
-    partsNeeded_en: z.array(z.string()).default([]),
     applicableModels: z.array(z.string()).default(['Alfa 156']),
-    applicableModels_en: z.array(z.string()).default([]),
     author: z.string().default('Alfa 156 Community / Anders & Jeff'),
     publishDate: z.string().optional(),
     featuredImage: z.string(),
@@ -29,7 +22,6 @@ const techtips = defineCollection({
       z.object({
         src: z.string(),
         caption: z.string(),
-        caption_en: z.string().optional(),
       })
     ).default([]),
   }),

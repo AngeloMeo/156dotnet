@@ -78,20 +78,6 @@
   background: #990000;
 }
 
-/* Bilingual content switching rules */
-html[data-lang="it"] .lang-en {
-  display: none !important;
-}
-html[data-lang="en"] .lang-it {
-  display: none !important;
-}
-html[data-lang="it"] .inline-lang-en {
-  display: none !important;
-}
-html[data-lang="en"] .inline-lang-it {
-  display: none !important;
-}
-
 /* Lightbox styles */
 .lightbox-open {
   overflow: hidden;

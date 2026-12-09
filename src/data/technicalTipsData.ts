@@ -2218,3 +2218,79 @@ export const technicalTipsData: TipGuide[] = [
     ]
   }
 ];
+
+import type { Lang } from '../utils/i18n';
+
+export const categoryTranslations: Record<string, { it: string; en: string }> = {
+  Interni: { it: 'Interni', en: 'Interior' },
+  Carrozzeria: { it: 'Carrozzeria', en: 'Bodywork' },
+  Elettronica: { it: 'Elettronica', en: 'Electrics' },
+  Assetto: { it: 'Assetto', en: 'Handling' },
+  Motore: { it: 'Motore', en: 'Engine' },
+  V6: { it: 'V6', en: 'V6' },
+  Raffreddamento: { it: 'Raffreddamento', en: 'Cooling' },
+  Sicurezza: { it: 'Sicurezza', en: 'Safety' },
+  Trasmissione: { it: 'Trasmissione', en: 'Transmission' },
+  Comfort: { it: 'Comfort', en: 'Comfort' },
+  Manutenzione: { it: 'Manutenzione', en: 'Maintenance' },
+};
+
+export interface LocalizedTipGuide {
+  slug: string;
+  category: string;
+  title: string;
+  author: string;
+  dateOrSource: string;
+  summary: string;
+  sections: {
+    heading?: string;
+    body: string[];
+  }[];
+  images?: {
+    src: string;
+    alt: string;
+    caption: string;
+  }[];
+  audio?: {
+    title: string;
+    file: string;
+  }[];
+  download?: {
+    title: string;
+    file: string;
+  };
+  caution?: string;
+}
+
+export function getLocalizedTip(tip: TipGuide, lang: Lang): LocalizedTipGuide {
+  const isEn = lang === 'en';
+  return {
+    slug: tip.slug,
+    category: categoryTranslations[tip.category]?.[lang] || tip.category,
+    title: isEn ? tip.titleEn : tip.titleIt,
+    author: tip.author,
+    dateOrSource: tip.dateOrSource,
+    summary: isEn ? tip.summaryEn : tip.summaryIt,
+    sections: tip.sections.map((section) => ({
+      heading: isEn ? section.headingEn : section.headingIt,
+      body: isEn ? section.bodyEn : section.bodyIt,
+    })),
+    images: tip.images?.map((img) => ({
+      src: img.src,
+      alt: img.alt,
+      caption: isEn ? img.captionEn : img.captionIt,
+    })),
+    audio: tip.audio?.map((track) => ({
+      title: isEn ? track.titleEn : track.titleIt,
+      file: track.file,
+    })),
+    download: tip.download
+      ? {
+          title: isEn ? tip.download.titleEn : tip.download.titleIt,
+          file: tip.download.file,
+        }
+      : undefined,
+    caution: isEn ? tip.cautionEn : tip.cautionIt,
+  };
+}
+

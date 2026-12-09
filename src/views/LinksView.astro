@@ -1,0 +1,185 @@
+---
+// src/views/LinksView.astro
+import Layout from '../layouts/Layout.astro';
+import { getLocalizedPath, t, type Lang } from '../utils/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const L = (path: string) => getLocalizedPath(path, lang);
+
+const clubLinks = [
+  { name: 'KARN (Klubb Alfa Romeo Norge)', descIt: 'Lo storico club Alfa Romeo norvegese, patria del creatore di alfa156.net.', descEn: 'The historic Norwegian Alfa Romeo club, home country of alfa156.net creator.', url: 'http://www.klubbalfaromeo.no' },
+  { name: 'AROC UK (Alfa Romeo Owners Club)', descIt: 'Il club ufficiale dei proprietari Alfa Romeo nel Regno Unito.', descEn: 'The official Alfa Romeo Owners Club in the United Kingdom.', url: 'http://www.aroc-uk.com' },
+  { name: 'Club Alfa Romeo Svezia', descIt: 'La vivace community svedese per gli appassionati del Biscione.', descEn: 'The lively Swedish community for Alfa Romeo enthusiasts.', url: 'http://www.alfaromeo.org' },
+  { name: 'Alfaowner.com', descIt: 'Uno dei forum di lingua inglese più grandi e attivi al mondo dedicato ad ogni modello Alfa.', descEn: 'One of the largest and most active English-language Alfa Romeo forums worldwide.', url: 'http://www.alfaowner.com' },
+  { name: 'Cuore Sportivo UK', descIt: 'Pagine storiche e documentazione tecnica a cura di Catman.', descEn: 'Historic pages and technical documentation curated by Catman.', url: 'http://www.cuore-sportivo.co.uk' },
+  { name: 'Italiaspeed', descIt: "Lo storico portale di notizie aggiornato quotidianamente sull'automobilismo italiano.", descEn: 'The historic daily news portal dedicated to Italian motoring.', url: 'http://www.italiaspeed.com' },
+  { name: 'Cars From Italy', descIt: 'La banca dati documentale più completa sul web dedicata a tutte le automobili italiane.', descEn: 'The most comprehensive web database dedicated to all Italian motor cars.', url: 'http://www.carsfromitaly.com' },
+  { name: 'Auto Italia Magazine', descIt: "La rivista britannica leader mondiale per l'approfondimento e la storia dei veicoli italiani.", descEn: 'The premier British magazine dedicated to Italian performance and classic cars.', url: 'http://www.auto-italia.co.uk' },
+];
+
+const tunerLinks = [
+  { name: 'Novitec (Germania)', descIt: 'Specialista in sovralimentazione, kit aerodinamici e scarichi per Alfa Romeo.', descEn: 'Specialist in superchargers, aerodynamic bodykits, and exhausts for Alfa Romeo.', url: 'http://www.novitec.com' },
+  { name: 'Squadra Tuning (Olanda)', descIt: 'Le rimappature centralina Bosch più raffinate e studiate su banco prova.', descEn: 'Dyno-developed bespoke Bosch ECU remaps and chip upgrades.', url: 'http://www.squadra-tuning.com' },
+  { name: 'Autodelta (Londra, UK)', descIt: 'Creazioni motorsport, kit volumetrico e conversioni 3.7 V6 per 156 GTA.', descEn: 'Motorsport tuning, supercharger kits, and 3.7 V6 conversions for 156 GTA.', url: 'http://www.autodelta.co.uk' },
+  { name: 'Cadamuro Design (Italia)', descIt: 'Design italiano e kit estetici sportivi aerodinamici per berlina e SW.', descEn: 'Italian styling and aerodynamic styling kits for saloon and Sportwagon.', url: 'http://www.cadamurodesign.it' },
+  { name: 'Zender (Germania)', descIt: 'Accessori sportivi e partner estetico ufficiale Alfa Romeo.', descEn: 'Sporting styling accessories and official styling partner to Alfa Romeo.', url: 'http://www.zender.de' },
+  { name: 'Ragazzon (Italia)', descIt: 'Fabbrica di impianti di scarico sportivi al 100% in acciaio inox.', descEn: 'Manufacturer of 100% stainless steel high-performance exhaust systems.', url: 'http://www.ragazzon.it' },
+  { name: 'Tarox (Italia)', descIt: 'Impianti frenanti maggiorati da corsa a 6 e 10 pompanti e dischi speciali.', descEn: 'Competition big brake kits with 6 and 10-piston calipers and bespoke discs.', url: 'http://www.tarox.com' },
+  { name: 'Madeno Racing (Olanda)', descIt: 'Assetti racing, cambi ravvicinati e conversioni motore V6.', descEn: 'Racing suspension setups, close-ratio gearboxes, and V6 engine builds.', url: 'http://www.madeno.nl' },
+];
+
+const partsLinks = [
+  { name: 'Alternative Autos (UK)', descIt: 'Fornitore storico di ricambi originali e OEM per vetture italiane.', descEn: 'Long-standing supplier of genuine and OEM spare parts for Italian cars.', url: 'http://www.alternativeautos.com' },
+  { name: 'EB Spares (UK)', descIt: "Specialisti in ricambi d'epoca e moderni Alfa Romeo dal 1969.", descEn: 'Specialists in classic and modern Alfa Romeo spare parts since 1969.', url: 'http://www.ebspares.co.uk' },
+  { name: 'The Alfa Workshop (UK)', descIt: 'Officina specializzata e vasto catalogo guide di manutenzione a cura di Jamie Porter.', descEn: 'Independent specialist garage and extensive DIY guides curated by Jamie Porter.', url: 'http://www.alfaworkshop.co.uk' },
+  { name: 'Gazzella Racing (UK)', descIt: 'Store internazionale per componenti racing, scarichi e parti speciali italiane.', descEn: 'International retailer for performance parts, exhausts, and motorsport upgrades.', url: 'http://www.gazzella.cc' },
+];
+---
+
+<Layout
+  lang={lang}
+  title={t(lang, 'Link Utili & Directory Storica Alfa 156 | Cuore Sportivo Archive', 'Essential Links & Alfa 156 Directory | Cuore Sportivo Archive')}
+  description={t(
+    lang,
+    "La directory storica originale dei link di alfa156.net: club ufficiali, preparatori d'epoca (Novitec, Autodelta, Squadra) e ricambisti specializzati.",
+    'The original alfa156.net link directory: official clubs, period tuners (Novitec, Autodelta, Squadra) and specialist spare parts suppliers.'
+  )}
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- Breadcrumb -->
+    <nav class="flex items-center space-x-2 text-xs font-mono text-alfa-metal-500 mb-6">
+      <a href={L('/')} class="hover:text-alfa-red-600">Home</a>
+      <span>/</span>
+      <span class="text-alfa-red-600 font-bold">{t(lang, 'Link', 'Links')}</span>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="border-b border-alfa-metal-200 dark:border-alfa-metal-800 pb-8 mb-10">
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-alfa-metal-900 dark:text-white">
+        {t(lang, 'Link Utili & Directory della Community', 'Essential Links & Community Directory')}
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg text-alfa-metal-600 dark:text-alfa-metal-300 max-w-3xl leading-relaxed">
+        {t(
+          lang,
+          "La selezione ragionata di siti web, club ufficiali, preparatori d'epoca e ricambisti specializzati per il mondo Alfa Romeo e 156.",
+          'The curated directory of enthusiast websites, official marque clubs, period tuners, and specialized spare parts suppliers for Alfa Romeo 156.'
+        )}
+      </p>
+    </div>
+
+    <!-- 1. CLUBS & MEDIA -->
+    <div class="mb-14">
+      <div class="flex items-center space-x-3 mb-6">
+        <span class="text-2xl">🏛️</span>
+        <h2 class="font-display text-2xl font-bold text-alfa-metal-900 dark:text-white">
+          {t(lang, 'Club di Marca & Portali di Informazione', 'Official Clubs & Enthusiast Portals')}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {clubLinks.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group p-5 rounded-xl bg-white dark:bg-alfa-metal-900 border border-alfa-metal-200 dark:border-alfa-metal-800 hover:border-alfa-red-500/50 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-display font-bold text-base text-alfa-metal-900 dark:text-white group-hover:text-alfa-red-600 transition-colors">
+                  {item.name}
+                </h3>
+                <span class="text-xs text-alfa-metal-400 group-hover:translate-x-1 transition-transform">↗</span>
+              </div>
+              <p class="text-xs text-alfa-metal-600 dark:text-alfa-metal-400 leading-relaxed">
+                {t(lang, item.descIt, item.descEn)}
+              </p>
+            </div>
+            <span class="text-[11px] font-mono text-alfa-metal-400 dark:text-alfa-metal-500 mt-3 truncate block">
+              {item.url}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- 2. TUNERS -->
+    <div class="border-t border-alfa-metal-200 dark:border-alfa-metal-800 pt-12 mb-14">
+      <div class="flex items-center space-x-3 mb-6">
+        <span class="text-2xl">⚡</span>
+        <h2 class="font-display text-2xl font-bold text-alfa-metal-900 dark:text-white">
+          {t(lang, 'Preparatori & Costruttori di Parti Speciali', 'Tuners & Performance Manufacturers')}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {tunerLinks.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group p-5 rounded-xl bg-white dark:bg-alfa-metal-900 border border-alfa-metal-200 dark:border-alfa-metal-800 hover:border-alfa-red-500/50 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-display font-bold text-base text-alfa-metal-900 dark:text-white group-hover:text-alfa-red-600 transition-colors">
+                  {item.name}
+                </h3>
+                <span class="text-xs text-alfa-metal-400 group-hover:translate-x-1 transition-transform">↗</span>
+              </div>
+              <p class="text-xs text-alfa-metal-600 dark:text-alfa-metal-400 leading-relaxed">
+                {t(lang, item.descIt, item.descEn)}
+              </p>
+            </div>
+            <span class="text-[11px] font-mono text-alfa-metal-400 dark:text-alfa-metal-500 mt-3 truncate block">
+              {item.url}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- 3. SPECIALIST PARTS SUPPLIERS -->
+    <div class="border-t border-alfa-metal-200 dark:border-alfa-metal-800 pt-12">
+      <div class="flex items-center space-x-3 mb-6">
+        <span class="text-2xl">🔧</span>
+        <h2 class="font-display text-2xl font-bold text-alfa-metal-900 dark:text-white">
+          {t(lang, 'Ricambisti Specializzati & Officine', 'Specialist Parts Suppliers & Garages')}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {partsLinks.map((item) => (
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group p-5 rounded-xl bg-white dark:bg-alfa-metal-900 border border-alfa-metal-200 dark:border-alfa-metal-800 hover:border-alfa-red-500/50 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-display font-bold text-base text-alfa-metal-900 dark:text-white group-hover:text-alfa-red-600 transition-colors">
+                  {item.name}
+                </h3>
+                <span class="text-xs text-alfa-metal-400 group-hover:translate-x-1 transition-transform">↗</span>
+              </div>
+              <p class="text-xs text-alfa-metal-600 dark:text-alfa-metal-400 leading-relaxed">
+                {t(lang, item.descIt, item.descEn)}
+              </p>
+            </div>
+            <span class="text-[11px] font-mono text-alfa-metal-400 dark:text-alfa-metal-500 mt-3 truncate block">
+              {item.url}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</Layout>

@@ -1,5 +1,13 @@
 ---
 // Footer.astro
+import { getLangFromUrl, getLocalizedPath, t, type Lang } from '../utils/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = getLangFromUrl(Astro.url) } = Astro.props;
+const L = (path: string) => getLocalizedPath(path, lang);
 ---
 
 <footer class="bg-alfa-metal-100 dark:bg-alfa-metal-950 border-t border-alfa-metal-200 dark:border-alfa-metal-800 text-alfa-metal-600 dark:text-alfa-metal-400 text-sm transition-colors duration-200">
@@ -20,85 +28,76 @@
           </span>
         </div>
         <p class="text-xs leading-relaxed text-alfa-metal-600 dark:text-alfa-metal-400">
-          <span class="lang-it">
-            La casa digitale e l'hub di riferimento per gli appassionati di Alfa Romeo 156: storia del modello, specifiche tecniche, guide di officina e preservazione dell'eredità storica di <em>alfa156.net</em>.
-          </span>
-          <span class="lang-en">
-            The digital home and definitive hub for Alfa Romeo 156 enthusiasts: model history, official specifications, DIY guides, and preservation of the <em>alfa156.net</em> heritage.
-          </span>
+          {lang === 'en' ? (
+            <>
+              The digital home and definitive hub for Alfa Romeo 156 enthusiasts: model history, official specifications, DIY guides, and preservation of the <em>alfa156.net</em> heritage.
+            </>
+          ) : (
+            <>
+              La casa digitale e l'hub di riferimento per gli appassionati di Alfa Romeo 156: storia del modello, specifiche tecniche, guide di officina e preservazione dell'eredità storica di <em>alfa156.net</em>.
+            </>
+          )}
         </p>
         <div class="pt-2 flex items-center space-x-2 text-xs text-alfa-red-600 dark:text-alfa-red-400 font-semibold">
           <span class="inline-block w-2 h-2 rounded-full bg-alfa-red-600 animate-pulse"></span>
-          <span class="lang-it">Cuore Sportivo dal 1997</span>
-          <span class="lang-en">Cuore Sportivo since 1997</span>
+          <span>{t(lang, 'Cuore Sportivo dal 1997', 'Cuore Sportivo since 1997')}</span>
         </div>
       </div>
 
       <!-- Column 2: Navigazione -->
       <div>
         <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-alfa-metal-900 dark:text-white mb-4">
-          <span class="lang-it">Navigazione</span>
-          <span class="lang-en">Navigation</span>
+          {t(lang, 'Navigazione', 'Navigation')}
         </h3>
         <ul class="space-y-2 text-sm">
           <li>
-            <a href="/" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">Home</span>
-              <span class="lang-en">Home</span>
+            <a href={L('/')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              Home
             </a>
           </li>
           <li>
-            <a href="/technical" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">Specifiche Tecniche</span>
-              <span class="lang-en">Technical Specs</span>
+            <a href={L('/technical')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, 'Specifiche Tecniche', 'Technical Specs')}
             </a>
           </li>
           <li>
-            <a href="/technical/tips" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">TechTips & Guide</span>
-              <span class="lang-en">TechTips & Guides</span>
+            <a href={L('/technical/tips')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, 'TechTips & Guide', 'TechTips & Guides')}
             </a>
           </li>
           <li>
-            <a href="/technical/tuning" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">Tuning & Modifiche</span>
-              <span class="lang-en">Tuning & Handling</span>
+            <a href={L('/technical/tuning')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, 'Tuning & Modifiche', 'Tuning & Handling')}
             </a>
           </li>
           <li>
-            <a href="/buyers-guide" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">Guida all'Acquisto</span>
-              <span class="lang-en">Buyer's Guide</span>
+            <a href={L('/buyers-guide')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, "Guida all'Acquisto", "Buyer's Guide")}
             </a>
           </li>
           <li>
-            <a href="/styling" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">Styling & Kit</span>
-              <span class="lang-en">Styling & Kits</span>
+            <a href={L('/styling')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, 'Styling & Kit', 'Styling & Kits')}
             </a>
           </li>
           <li>
-            <a href="/storia" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">Storia & Design</span>
-              <span class="lang-en">History & Design</span>
+            <a href={L('/storia')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, 'Storia & Design', 'History & Design')}
             </a>
           </li>
           <li>
-            <a href="/download" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">Download & Cataloghi</span>
-              <span class="lang-en">Downloads & Catalogues</span>
+            <a href={L('/download')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, 'Download & Cataloghi', 'Downloads & Catalogues')}
             </a>
           </li>
           <li>
-            <a href="/links" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">Link Utili</span>
-              <span class="lang-en">Useful Links</span>
+            <a href={L('/links')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, 'Link Utili', 'Useful Links')}
             </a>
           </li>
           <li>
-            <a href="/about" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
-              <span class="lang-it">About & Crediti</span>
-              <span class="lang-en">About & Credits</span>
+            <a href={L('/about')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors">
+              {t(lang, 'About & Crediti', 'About & Credits')}
             </a>
           </li>
         </ul>
@@ -107,50 +106,43 @@
       <!-- Column 3: TechTips Popolari -->
       <div>
         <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-alfa-metal-900 dark:text-white mb-4">
-          <span class="lang-it">Guide Tecniche Top</span>
-          <span class="lang-en">Top Tech Guides</span>
+          {t(lang, 'Guide Tecniche Top', 'Top Tech Guides')}
         </h3>
         <ul class="space-y-2 text-sm">
           <li>
-            <a href="/technical/tips/headlight" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
+            <a href={L('/technical/tips/headlight')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
               <span class="text-alfa-red-600">›</span>
-              <span class="lang-it">Sostituzione Fari Anteriori</span>
-              <span class="lang-en">Headlight Replacement</span>
+              <span>{t(lang, 'Sostituzione Fari Anteriori', 'Headlight Replacement')}</span>
             </a>
           </li>
           <li>
-            <a href="/technical/tips/v6sparks" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
+            <a href={L('/technical/tips/v6sparks')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
               <span class="text-alfa-red-600">›</span>
-              <span class="lang-it">Candele Busso V6 24V</span>
-              <span class="lang-en">Busso V6 Spark Plugs</span>
+              <span>{t(lang, 'Candele Busso V6 24V', 'Busso V6 Spark Plugs')}</span>
             </a>
           </li>
           <li>
-            <a href="/technical/tips/airbox" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
+            <a href={L('/technical/tips/airbox')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
               <span class="text-alfa-red-600">›</span>
-              <span class="lang-it">Fix Bulloni Airbox Inox</span>
-              <span class="lang-en">Airbox Seized Bolts Fix</span>
+              <span>{t(lang, 'Fix Bulloni Airbox Inox', 'Airbox Seized Bolts Fix')}</span>
             </a>
           </li>
           <li>
-            <a href="/technical/tips/maf" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
+            <a href={L('/technical/tips/maf')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
               <span class="text-alfa-red-600">›</span>
-              <span class="lang-it">Pulizia Debimetro MAF</span>
-              <span class="lang-en">Bosch MAF Cleaning</span>
+              <span>{t(lang, 'Pulizia Debimetro MAF', 'Bosch MAF Cleaning')}</span>
             </a>
           </li>
           <li>
-            <a href="/technical/tips/fhandle" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
+            <a href={L('/technical/tips/fhandle')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
               <span class="text-alfa-red-600">›</span>
-              <span class="lang-it">Pulsante Maniglia Bloccato</span>
-              <span class="lang-en">Sticky Door Handle Button</span>
+              <span>{t(lang, 'Pulsante Maniglia Bloccato', 'Sticky Door Handle Button')}</span>
             </a>
           </li>
           <li>
-            <a href="/technical/tips/coolant" class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
+            <a href={L('/technical/tips/coolant')} class="hover:text-alfa-red-600 dark:hover:text-white transition-colors flex items-center space-x-1.5">
               <span class="text-alfa-red-600">›</span>
-              <span class="lang-it">Termostato 90°C & Vaschetta</span>
-              <span class="lang-en">Coolant Tank & Thermostat</span>
+              <span>{t(lang, 'Termostato 90°C & Vaschetta', 'Coolant Tank & Thermostat')}</span>
             </a>
           </li>
         </ul>
@@ -159,16 +151,18 @@
       <!-- Column 4: Archivio & Hosting -->
       <div>
         <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-alfa-metal-900 dark:text-white mb-4">
-          <span class="lang-it">Infrastruttura & Deploy</span>
-          <span class="lang-en">Infrastructure & Deploy</span>
+          {t(lang, 'Infrastruttura & Deploy', 'Infrastructure & Deploy')}
         </h3>
         <p class="text-xs leading-relaxed text-alfa-metal-600 dark:text-alfa-metal-400 mb-4">
-          <span class="lang-it">
-            Costruito con <strong>Astro</strong> e <strong>Tailwind CSS</strong>, distribuito globalmente su edge network <strong>Cloudflare Pages</strong> ad alte prestazioni e zero JavaScript non necessario.
-          </span>
-          <span class="lang-en">
-            Built with <strong>Astro</strong> and <strong>Tailwind CSS</strong>, globally deployed on <strong>Cloudflare Pages</strong> edge network for maximum performance and zero unnecessary JS.
-          </span>
+          {lang === 'en' ? (
+            <>
+              Built with <strong>Astro</strong> and <strong>Tailwind CSS</strong>, globally deployed on <strong>Cloudflare Pages</strong> edge network for maximum performance and zero unnecessary JS.
+            </>
+          ) : (
+            <>
+              Costruito con <strong>Astro</strong> e <strong>Tailwind CSS</strong>, distribuito globalmente su edge network <strong>Cloudflare Pages</strong> ad alte prestazioni e zero JavaScript non necessario.
+            </>
+          )}
         </p>
         <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-alfa-metal-200/70 dark:bg-alfa-metal-900 border border-alfa-metal-300 dark:border-alfa-metal-800 text-xs font-mono">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -182,22 +176,24 @@
     <div class="mt-12 pt-8 border-t border-alfa-metal-200 dark:border-alfa-metal-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alfa-metal-500">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
         <span>
-          &copy; 1997 - {new Date().getFullYear()} alfa156.it Community Archive.
-          <span class="lang-it">Tutti i diritti riservati ai rispettivi autori.</span>
-          <span class="lang-en">All rights reserved to respective authors.</span>
+          &copy; 1997 - {new Date().getFullYear()} alfa156.it Community Archive.{' '}
+          {t(lang, 'Tutti i diritti riservati ai rispettivi autori.', 'All rights reserved to respective authors.')}
         </span>
         <span class="hidden sm:inline text-alfa-metal-400">•</span>
-        <a href="/privacy" class="hover:text-alfa-red-600 dark:hover:text-white underline underline-offset-2 transition-colors">
+        <a href={L('/privacy')} class="hover:text-alfa-red-600 dark:hover:text-white underline underline-offset-2 transition-colors">
           Privacy Policy
         </a>
         <span class="text-alfa-metal-400">•</span>
-        <a href="/cookie-policy" class="hover:text-alfa-red-600 dark:hover:text-white underline underline-offset-2 transition-colors">
+        <a href={L('/cookie-policy')} class="hover:text-alfa-red-600 dark:hover:text-white underline underline-offset-2 transition-colors">
           Cookie Policy
         </a>
       </div>
       <div class="text-center sm:text-right">
-        <span class="lang-it">Progetto indipendente della community; può ospitare annunci pubblicitari e/o link affiliati per sostenere i costi di gestione. Alfa Romeo, 156, GTA, Busso e i relativi loghi sono marchi registrati di Stellantis N.V.</span>
-        <span class="lang-en">Independent community project; may display advertisements and/or affiliate links to help cover hosting and maintenance costs. Alfa Romeo, 156, GTA, Busso and related emblems are registered trademarks of Stellantis N.V.</span>
+        {t(
+          lang,
+          'Progetto indipendente della community; può ospitare annunci pubblicitari e/o link affiliati per sostenere i costi di gestione. Alfa Romeo, 156, GTA, Busso e i relativi loghi sono marchi registrati di Stellantis N.V.',
+          'Independent community project; may display advertisements and/or affiliate links to help cover hosting and maintenance costs. Alfa Romeo, 156, GTA, Busso and related emblems are registered trademarks of Stellantis N.V.'
+        )}
       </div>
     </div>
   </div>

@@ -1,17 +1,19 @@
 ---
 // techtips/[...slug].astro
-// Reindirizzamento permanente delle vecchie route alla sezione consolidata /technical/tips/[slug]
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
-  const techtips = await getCollection('techtips');
-  return techtips.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
+  const techtips = await getCollection('techtips', ({ data }) => data.lang === 'it');
+  return techtips.map((entry) => {
+    const cleanSlug = entry.id.replace(/^it\//, '');
+    return {
+      params: { slug: cleanSlug },
+      props: { cleanSlug },
+    };
+  });
 }
 
-const { entry } = Astro.props;
+const { cleanSlug } = Astro.props;
 
 const slugMap: Record<string, string> = {
   'candele-v6-busso': 'v6sparks',
@@ -19,9 +21,9 @@ const slugMap: Record<string, string> = {
   'airbox-filtro-aria': 'airbox',
   'maniglia-porta-bloccata': 'fhandle',
   'pulizia-debimetro-maf': 'maf',
-  'termostato-vaschetta-refrigerante': 'coolant'
+  'termostato-vaschetta-refrigerante': 'coolant',
 };
 
-const targetSlug = slugMap[entry.id] || entry.id;
+const targetSlug = slugMap[cleanSlug] || cleanSlug;
 return Astro.redirect(`/technical/tips/${targetSlug}`, 301);
 ---

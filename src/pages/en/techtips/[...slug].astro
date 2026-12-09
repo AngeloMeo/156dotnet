@@ -1,0 +1,29 @@
+---
+// en/techtips/[...slug].astro
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const techtips = await getCollection('techtips', ({ data }) => data.lang === 'en');
+  return techtips.map((entry) => {
+    const cleanSlug = entry.id.replace(/^en\//, '');
+    return {
+      params: { slug: cleanSlug },
+      props: { cleanSlug },
+    };
+  });
+}
+
+const { cleanSlug } = Astro.props;
+
+const slugMap: Record<string, string> = {
+  'candele-v6-busso': 'v6sparks',
+  'fari-anteriori': 'headlight',
+  'airbox-filtro-aria': 'airbox',
+  'maniglia-porta-bloccata': 'fhandle',
+  'pulizia-debimetro-maf': 'maf',
+  'termostato-vaschetta-refrigerante': 'coolant',
+};
+
+const targetSlug = slugMap[cleanSlug] || cleanSlug;
+return Astro.redirect(`/en/technical/tips/${targetSlug}`, 301);
+---
